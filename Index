@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odia Translator | ଓଡ଼ିଆ ଅନୁବାଦ</title>
+<meta name="description" content="Free Odia to English translator. Works with Odia script and Roman-script Odia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b2a5b;
+    --navy-deep: #071c3f;
+    --saffron: #f28c28;
+    --green: #138808;
+    --sky: #e9eff9;
+    --paper: #f3f6fb;
+    --panel: #ffffff;
+    --line: #c9d3e6;
+    --text: #14213d;
+    --muted: #55607a;
+    --error: #b3261e;
+    --ok: #0f6b3a;
+    --fs: 1;
+  }
+  body.contrast {
+    --navy: #000; --navy-deep: #000; --paper: #fff; --panel: #fff; --sky: #fff;
+    --line: #000; --text: #000; --muted: #000; --saffron: #ffd400; --green: #000;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans", "Noto Sans Oriya", system-ui, sans-serif;
+    font-size: calc(16px * var(--fs));
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--paper);
+  }
+  a { color: var(--navy); }
+  .skip {
+    position: absolute; left: -999px; top: 0; background: #fff; color: #000;
+    padding: 10px 16px; z-index: 100;
+  }
+  .skip:focus { left: 8px; top: 8px; }
+
+  /* Tricolour strip */
+  .strip { height: 6px; background: linear-gradient(90deg, var(--saffron) 33.3%, #fff 33.3% 66.6%, var(--green) 66.6%); border-bottom: 1px solid var(--line); }
+
+  /* Utility bar */
+  .util { background: var(--navy-deep); color: #fff; font-size: .82rem; }
+  .util .in { max-width: 1120px; margin: 0 auto; padding: 6px 20px; display: flex; gap: 14px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  .util a { color: #fff; }
+  .util .tools { display: flex; gap: 6px; align-items: center; }
+  .util button {
+    font: inherit; font-weight: 600; color: #fff; background: transparent;
+    border: 1px solid rgba(255,255,255,.55); border-radius: 4px; padding: 1px 9px; cursor: pointer;
+  }
+  .util button:hover { background: rgba(255,255,255,.16); }
+
+  /* Header */
+  header.site { background: #fff; border-bottom: 1px solid var(--line); }
+  header.site .in { max-width: 1120px; margin: 0 auto; padding: 16px 20px; display: flex; align-items: center; gap: 16px; }
+  .wheel { width: 64px; height: 64px; flex: none; color: var(--navy); }
+  .brand h1 {
+    margin: 0; font-family: "Source Serif 4", Georgia, serif; font-weight: 700;
+    font-size: clamp(1.35rem, 3.4vw, 2rem); color: var(--navy); line-height: 1.15;
+  }
+  .brand .odia { font-family: "Noto Sans Oriya", sans-serif; font-weight: 700; }
+  .brand p { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
+
+  nav.main { background: var(--navy); }
+  nav.main .in { max-width: 1120px; margin: 0 auto; padding: 0 20px; display: flex; gap: 2px; flex-wrap: wrap; }
+  nav.main a {
+    color: #fff; text-decoration: none; padding: 12px 18px; font-weight: 600; font-size: .95rem;
+    border-bottom: 3px solid transparent;
+  }
+  nav.main a:hover, nav.main a:focus-visible { background: rgba(255,255,255,.12); border-bottom-color: var(--saffron); }
+
+  /* Notice ticker */
+  .ticker { background: #fff7e8; border-bottom: 1px solid #f0d9ae; font-size: .9rem; }
+  .ticker .in { max-width: 1120px; margin: 0 auto; padding: 8px 20px; display: flex; gap: 12px; align-items: center; }
+  .ticker .tag { background: var(--saffron); color: #1b1200; font-weight: 700; padding: 1px 10px; border-radius: 3px; font-size: .78rem; white-space: nowrap; }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(circle at 88% 20%, rgba(242,140,40,.28), transparent 38%),
+      linear-gradient(135deg, var(--navy) 0%, #12408a 100%);
+    color: #fff; position: relative; overflow: hidden;
+  }
+  .hero .in { max-width: 1120px; margin: 0 auto; padding: 44px 20px 84px; position: relative; z-index: 1; }
+  .hero h2 {
+    font-family: "Source Serif 4", Georgia, serif; font-weight: 700;
+    font-size: clamp(1.7rem, 4.4vw, 2.7rem); line-height: 1.15; margin: 0 0 10px; max-width: 20ch;
+  }
+  .hero p { margin: 0; max-width: 56ch; color: #dbe5f8; }
+  .hero .bgwheel { position: absolute; right: -90px; top: -70px; width: 420px; height: 420px; color: #fff; opacity: .09; }
+  body.contrast .hero { background: #000; }
+
+  /* Translator card */
+  main { max-width: 1120px; margin: -56px auto 0; padding: 0 20px 40px; position: relative; z-index: 2; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px rgba(11,42,91,.14); }
+  .card-head {
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    padding: 14px 18px; border-bottom: 1px solid var(--line);
+    background: var(--sky); border-radius: 8px 8px 0 0;
+  }
+  .card-head h3 { margin: 0; font-size: 1rem; color: var(--navy); margin-right: auto; }
+  select {
+    font: inherit; color: var(--text); background: #fff;
+    border: 1.5px solid var(--line); border-radius: 6px; padding: 8px 10px; min-width: 150px;
+  }
+  .swap {
+    width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--navy);
+    background: #fff; color: var(--navy); font-size: 1.1rem; cursor: pointer; line-height: 1;
+  }
+  .swap:hover { background: var(--navy); color: #fff; }
+
+  .panes { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 780px) { .panes { grid-template-columns: 1fr; } }
+  .pane { display: flex; flex-direction: column; min-height: 300px; }
+  .pane + .pane { border-left: 1px solid var(--line); }
+  @media (max-width: 780px) { .pane + .pane { border-left: 0; border-top: 1px solid var(--line); } }
+  .pane-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 16px; font-weight: 700; font-size: .88rem; color: var(--navy);
+    border-bottom: 1px solid var(--line);
+  }
+  .pane-head button {
+    font: inherit; font-size: .84rem; font-weight: 600; color: var(--navy);
+    background: none; border: 1px solid transparent; border-radius: 4px; padding: 2px 8px; cursor: pointer;
+  }
+  .pane-head button:hover:not(:disabled) { border-color: var(--navy); }
+  .pane-head button:disabled { color: #9aa5bd; cursor: default; }
+  textarea, .output {
+    flex: 1; width: 100%; border: 0; outline: 0; resize: none; background: transparent;
+    padding: 16px; font: inherit; font-size: 1.1em; line-height: 1.7; color: var(--text);
+    min-height: 220px; white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  textarea.is-odia, .output.is-odia { font-family: "Noto Sans Oriya", "Noto Sans", sans-serif; }
+  .output.placeholder { color: var(--muted); }
+  .pane-foot { display: flex; justify-content: space-between; padding: 7px 16px; font-size: .78rem; color: var(--muted); border-top: 1px solid var(--line); }
+
+  .examples { padding: 12px 18px; border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: .88rem; }
+  .examples span { color: var(--muted); font-weight: 600; }
+  .chip {
+    font: inherit; font-size: .9rem; font-family: "Noto Sans Oriya", "Noto Sans", sans-serif;
+    border: 1px solid var(--line); background: #fff; color: var(--navy);
+    border-radius: 999px; padding: 3px 12px; cursor: pointer;
+  }
+  .chip:hover { border-color: var(--navy); background: var(--sky); }
+
+  .actions { padding: 14px 18px 18px; border-top: 1px solid var(--line); display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .go {
+    font: inherit; font-weight: 700; color: #fff; background: var(--navy);
+    border: 0; border-bottom: 4px solid var(--saffron); border-radius: 6px; padding: 12px 34px; cursor: pointer;
+  }
+  .go:hover { background: var(--navy-deep); }
+  .go:disabled { opacity: .65; cursor: wait; }
+  .status { font-size: .93rem; min-height: 1.4em; }
+  .status.error { color: var(--error); font-weight: 600; }
+  .status.ok { color: var(--ok); font-weight: 600; }
+
+  /* Info sections */
+  section.block { margin-top: 36px; }
+  section.block > h3 {
+    font-family: "Source Serif 4", Georgia, serif; font-size: 1.4rem; color: var(--navy);
+    margin: 0 0 14px; padding-left: 12px; border-left: 5px solid var(--saffron);
+  }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 6px; padding: 16px 18px; }
+  .tile:nth-child(2) { border-top-color: var(--saffron); }
+  .tile:nth-child(3) { border-top-color: var(--green); }
+  .tile h4 { margin: 0 0 6px; color: var(--navy); }
+  .tile p { margin: 0; color: var(--muted); font-size: .94rem; }
+  ol.steps { margin: 0; padding-left: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px 20px 16px 40px; }
+  ol.steps li { margin: 4px 0; }
+
+  footer { margin-top: 48px; background: var(--navy-deep); color: #cfd9ee; font-size: .88rem; }
+  footer .in { max-width: 1120px; margin: 0 auto; padding: 24px 20px; display: flex; gap: 20px; justify-content: space-between; flex-wrap: wrap; }
+  footer a { color: #fff; }
+  footer p { margin: 0 0 4px; }
+  footer .bar { height: 5px; background: linear-gradient(90deg, var(--saffron) 33.3%, #fff 33.3% 66.6%, var(--green) 66.6%); }
+
+  :focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+  body.contrast :focus-visible { outline-color: #00f; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#translator">Skip to translator</a>
+<div class="strip" aria-hidden="true"></div>
+
+<div class="util">
+  <div class="in">
+    <span>Free Odia language tool</span>
+    <div class="tools" role="group" aria-label="Accessibility options">
+      <button type="button" id="fsDown" aria-label="Decrease text size">A−</button>
+      <button type="button" id="fsReset" aria-label="Normal text size">A</button>
+      <button type="button" id="fsUp" aria-label="Increase text size">A+</button>
+      <button type="button" id="contrast" aria-pressed="false">High contrast</button>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="in">
+    <svg class="wheel" id="wheelSmall" viewBox="0 0 100 100" aria-hidden="true"></svg>
+    <div class="brand">
+      <h1><span class="odia">ଓଡ଼ିଆ ଅନୁବାଦ</span> · Odia Translator</h1>
+      <p>Translate Odia into English in seconds</p>
+    </div>
+  </div>
+</header>
+
+<nav class="main" aria-label="Main">
+  <div class="in">
+    <a href="#translator">Translator</a>
+    <a href="#how">How to use</a>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<div class="ticker">
+  <div class="in"><span class="tag">NOTICE</span><span>Machine translation can make mistakes. Check important text, such as legal or medical documents, with a qualified person.</span></div>
+</div>
+
+<div class="hero">
+  <svg class="bgwheel" id="wheelBig" viewBox="0 0 100 100" aria-hidden="true"></svg>
+  <div class="in">
+    <h2>Read Odia in English, instantly.</h2>
+    <p>Type or paste text in Odia script or in English letters. The translator keeps the meaning, tone and names intact.</p>
+  </div>
+</div>
+
+<main id="main">
+  <div class="card" id="translator">
+    <div class="card-head">
+      <h3>Translate text</h3>
+      <select id="from" aria-label="Translate from"></select>
+      <button class="swap" id="swap" type="button" title="Swap languages" aria-label="Swap languages">⇄</button>
+      <select id="to" aria-label="Translate to"></select>
+    </div>
+
+    <div class="panes">
+      <div class="pane">
+        <div class="pane-head"><span id="inLabel">Odia</span><button id="clear" type="button">Clear</button></div>
+        <textarea id="input" maxlength="5000" placeholder="Type or paste your text here" aria-label="Text to translate"></textarea>
+        <div class="pane-foot"><span>Ctrl + Enter to translate</span><span id="count">0 / 5000</span></div>
+      </div>
+      <div class="pane">
+        <div class="pane-head"><span id="outLabel">English</span><button id="copy" type="button" disabled>Copy</button></div>
+        <div class="output placeholder" id="output" aria-live="polite">The translation appears here.</div>
+        <div class="pane-foot"><span>&nbsp;</span><span>&nbsp;</span></div>
+      </div>
+    </div>
+
+    <div class="examples">
+      <span>Try an example:</span>
+      <button class="chip" type="button" data-ex="ଆପଣ କେମିତି ଅଛନ୍ତି?">ଆପଣ କେମିତି ଅଛନ୍ତି?</button>
+      <button class="chip" type="button" data-ex="ମୋ ନାମ ସୌମ୍ୟ ଅଟେ।">ମୋ ନାମ ସୌମ୍ୟ ଅଟେ।</button>
+      <button class="chip" type="button" data-ex="tume kemiti achha?">tume kemiti achha?</button>
+    </div>
+
+    <div class="actions">
+      <button class="go" id="go" type="button">Translate</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+  </div>
+
+  <section class="block" id="how">
+    <h3>How to use</h3>
+    <ol class="steps">
+      <li>Type or paste your Odia text in the left box (up to 5,000 characters).</li>
+      <li>Keep Odia → English selected, or choose another language pair.</li>
+      <li>Select <strong>Translate</strong> or press Ctrl + Enter.</li>
+      <li>Select <strong>Copy</strong> to copy the result.</li>
+    </ol>
+  </section>
+
+  <section class="block" id="features">
+    <h3>Features</h3>
+    <div class="grid">
+      <div class="tile"><h4>Odia script and Roman Odia</h4><p>Write in ଓଡ଼ିଆ or type it in English letters, like “tume kemiti achha”.</p></div>
+      <div class="tile"><h4>Natural English</h4><p>Translates the meaning, not word by word, and keeps names and numbers as they are.</p></div>
+      <div class="tile"><h4>Easy to read</h4><p>Adjustable text size and a high-contrast mode, at the top of every page.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <h3>About</h3>
+    <p>This is an independent project that uses an AI model to translate text. It is not an official government service. Your text is sent to the translation service only to produce the translation.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="bar" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p><strong>Odia Translator</strong></p>
+      <p>Built with HTML, CSS and JavaScript.</p>
+    </div>
+    <div>
+      <p><a href="https://github.com/Srm-03/traslator">View on GitHub</a></p>
+      <p>Machine translations may contain errors.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 1) After you deploy the Worker, paste its URL here:
+  const WORKER_URL = "https://YOUR-WORKER.your-subdomain.workers.dev";
+
+  const LANGS = {
+    or: "Odia", en: "English", hi: "Hindi", bn: "Bengali", te: "Telugu", ta: "Tamil",
+    mr: "Marathi", gu: "Gujarati", kn: "Kannada", ml: "Malayalam", pa: "Punjabi", ur: "Urdu",
+    es: "Spanish", fr: "French", de: "German", pt: "Portuguese", ru: "Russian",
+    ja: "Japanese", ko: "Korean", zh: "Chinese", ar: "Arabic", it: "Italian"
+  };
+
+  const $ = id => document.getElementById(id);
+  const fromSel = $("from"), toSel = $("to"), input = $("input"), output = $("output");
+  const goBtn = $("go"), copyBtn = $("copy"), statusEl = $("status");
+
+  // Chakra-style wheel (24 spokes) for the header and hero
+  function drawWheel(svg) {
+    let s = '<circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/>' +
+            '<circle cx="50" cy="50" r="8" fill="currentColor"/>';
+    for (let i = 0; i < 24; i++) {
+      const a = (i * 15) * Math.PI / 180;
+      s += `<line x1="${50 + 9 * Math.cos(a)}" y1="${50 + 9 * Math.sin(a)}" x2="${50 + 44 * Math.cos(a)}" y2="${50 + 44 * Math.sin(a)}" stroke="currentColor" stroke-width="2"/>`;
+    }
+    svg.innerHTML = s;
+  }
+  drawWheel($("wheelSmall")); drawWheel($("wheelBig"));
+
+  // Dropdowns
+  const opts = Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  fromSel.innerHTML = '<option value="auto">Detect language</option>' + opts;
+  toSel.innerHTML = opts;
+  fromSel.value = "or"; toSel.value = "en";
+
+  function setStatus(msg, kind) { statusEl.textContent = msg || ""; statusEl.className = "status" + (kind ? " " + kind : ""); }
+
+  function refreshLabels() {
+    $("inLabel").textContent = fromSel.value === "auto" ? "Detected language" : LANGS[fromSel.value];
+    $("outLabel").textContent = LANGS[toSel.value];
+    input.classList.toggle("is-odia", fromSel.value === "or");
+    output.classList.toggle("is-odia", toSel.value === "or");
+  }
+  function showOutput(t) { output.textContent = t; output.classList.remove("placeholder"); copyBtn.disabled = false; }
+  function resetOutput() { output.textContent = "The translation appears here."; output.classList.add("placeholder"); copyBtn.disabled = true; }
+  function updateCount() { $("count").textContent = input.value.length + " / 5000"; }
+
+  async function translate() {
+    const text = input.value.trim();
+    if (!text) { setStatus("Enter some text to translate.", "error"); input.focus(); return; }
+    if (WORKER_URL.includes("YOUR-WORKER")) { setStatus("Set WORKER_URL in index.html to your Worker address.", "error"); return; }
+
+    goBtn.disabled = true; goBtn.textContent = "Translating…"; setStatus("");
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, from: fromSel.value, to: toSel.value })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.error) throw new Error(data.error || "Translation failed (" + res.status + ")");
+      showOutput(data.translation);
+    } catch (err) {
+      resetOutput();
+      setStatus(err.message || "Could not reach the translator. Check your connection and try again.", "error");
+    } finally {
+      goBtn.disabled = false; goBtn.textContent = "Translate";
+    }
+  }
+
+  goBtn.addEventListener("click", translate);
+  input.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); translate(); } });
+  input.addEventListener("input", updateCount);
+
+  $("clear").addEventListener("click", () => { input.value = ""; updateCount(); resetOutput(); setStatus(""); input.focus(); });
+
+  $("swap").addEventListener("click", () => {
+    if (fromSel.value === "auto") { setStatus("Pick a source language to swap.", "error"); return; }
+    const f = fromSel.value; fromSel.value = toSel.value; toSel.value = f;
+    if (!output.classList.contains("placeholder")) { input.value = output.textContent; updateCount(); resetOutput(); }
+    setStatus(""); refreshLabels();
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(output.textContent); setStatus("Copied.", "ok"); setTimeout(() => setStatus(""), 1500); }
+    catch { setStatus("Copy failed. Select the text and copy it manually.", "error"); }
+  });
+
+  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+    fromSel.value = "or"; toSel.value = "en"; refreshLabels();
+    input.value = c.dataset.ex; updateCount(); translate();
+  }));
+
+  // Accessibility controls
+  let fs = 1;
+  const applyFs = () => document.documentElement.style.setProperty("--fs", fs);
+  $("fsUp").addEventListener("click", () => { fs = Math.min(1.4, +(fs + 0.1).toFixed(2)); applyFs(); });
+  $("fsDown").addEventListener("click", () => { fs = Math.max(0.85, +(fs - 0.1).toFixed(2)); applyFs(); });
+  $("fsReset").addEventListener("click", () => { fs = 1; applyFs(); });
+  $("contrast").addEventListener("click", e => {
+    const on = document.body.classList.toggle("contrast");
+    e.currentTarget.setAttribute("aria-pressed", on);
+  });
+
+  fromSel.addEventListener("change", refreshLabels);
+  toSel.addEventListener("change", refreshLabels);
+  refreshLabels();
+</script>
+</body>
+</html>
